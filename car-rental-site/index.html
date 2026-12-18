@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mainspring car rental</title>
-<meta name="claude:search" content="A demo website for a premium car rental business called Mainspring. Visitors search by location and dates, browse an animated fleet of illustrated cars, filter by type and reserve with a live price breakdown. Styled like a watchmaker's workshop at night: near-black walls, crisp white serif type and a single electric teal neon accent. Also a car hire landing page, rental booking site or fleet showcase.">
+<meta name="claude:search" content="A demo website for a premium car rental business called Mainspring. Visitors search by location and dates, browse a fleet of real car photos, filter by type and reserve with a live price breakdown. Styled like a watchmaker's workshop at night: near-black walls, crisp white serif type and a single electric teal neon accent. Also a car hire landing page, rental booking site or fleet showcase.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap">
@@ -72,22 +72,32 @@ ul{margin:0;padding:0;list-style:none}
 .facts{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:30px;color:var(--mute);font-size:14px}
 .facts li{display:flex;align-items:center;gap:8px}
 .facts i{display:flex;color:var(--teal)}
-.scene{position:relative;margin-right:calc(-1*max(5vw,16px))}
-.scene>svg{width:100%;height:auto}
-.tag{position:absolute;right:63%;top:54.3%;transform:translateY(-50%);padding-right:10px;text-align:right;white-space:nowrap;animation:tagin .9s var(--ease) 2.9s backwards}
-.tag b{display:block;font:600 22px/1.1 var(--serif)}
-.tag span{font-size:13px;color:var(--mute)}
-.tag em{font-style:normal}
-@media(max-width:860px){.heroin{grid-template-columns:minmax(0,1fr)}.scene{order:-1;margin-inline:calc(-1*max(5vw,16px))}.scene::after{content:"";position:absolute;left:0;right:0;bottom:0;height:22%;background:linear-gradient(transparent,var(--hero));pointer-events:none}.tag b{font-size:18px}.tag em{display:none}.scene::before{content:"";position:absolute;z-index:1;left:0;right:0;top:0;height:14%;background:linear-gradient(var(--hero),transparent);pointer-events:none}}
-#hs .rot{transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite}
-#rig{animation:drive 2.6s var(--ease) .3s backwards}
-#heroCar .wh{transform-box:fill-box;transform-origin:center;animation:roll 2.6s var(--ease) .3s backwards}
-#beam{animation:fade 1.4s ease 2.6s backwards}
-#lead{animation:fade .8s ease 2.8s backwards}
-.nf{animation:flick 7s infinite}
-.mote{fill:#fff;opacity:.3;animation:mote 9s ease-in-out infinite}
-#rain line{animation:rain 1.2s linear infinite}
-.neo{font:italic 600 46px var(--serif);fill:none}
+.stage{position:relative;aspect-ratio:6/5;margin-right:calc(-1*max(2vw,0px))}
+.dial{position:absolute;left:6%;top:0;width:88%;height:auto}
+.dial .sweep{transform-box:fill-box;transform-origin:center;animation:spin 14s linear infinite}
+.dial .slow{transform-box:fill-box;transform-origin:center;animation:spin 120s linear infinite reverse}
+.floor{position:absolute;left:0;right:0;bottom:15%;height:22%;background:radial-gradient(50% 50% at 50% 55%,rgba(34,225,236,.2),transparent 72%)}
+.floor::before{content:"";position:absolute;left:12%;right:12%;top:56%;height:1px;background:linear-gradient(90deg,transparent,var(--teal),transparent);box-shadow:0 0 18px 1px var(--glow)}
+.floor::after{content:"";position:absolute;left:14%;right:14%;top:40%;height:22%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.9),transparent)}
+.cars{position:absolute;left:0;right:0;bottom:24%;height:58%}
+.cars img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:0;pointer-events:none}
+.cars img.on{opacity:1;animation:carIn 1.5s var(--ease) backwards}
+.cars img.off{animation:carOut .7s ease-in forwards;opacity:1}
+.feat{position:absolute;left:0;right:0;bottom:0;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
+.fl b{display:block;font:600 30px/1.05 var(--serif)}
+.fl span{color:var(--mute);font-size:14px}
+.fl.swap{animation:rise .7s var(--ease) backwards}
+.fl button{margin-left:6px;padding:0;border:0;background:none;color:var(--teal);font-weight:600;font-size:14px;cursor:pointer;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+.fnav{display:flex;align-items:center;gap:6px}
+.arr{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(10,12,13,.6);font-size:22px;line-height:1;cursor:pointer;transition:border-color .25s,box-shadow .3s}
+.arr:hover{border-color:var(--teal);box-shadow:0 0 22px -6px var(--glow)}
+.dots{display:flex;align-items:center;gap:2px}
+.dots button{position:relative;width:26px;height:44px;border:0;background:none;cursor:pointer;padding:0}
+.dots button::before{content:"";position:absolute;left:4px;right:4px;top:21px;height:3px;border-radius:3px;background:var(--line2);transition:background .3s}
+.dots button[aria-pressed=true]{width:46px}
+.dots button[aria-pressed=true]::after{content:"";position:absolute;left:4px;right:4px;top:21px;height:3px;border-radius:3px;background:var(--teal);box-shadow:0 0 10px var(--glow);transform-origin:left;animation:prog 6s linear backwards}
+.stage.hold .dots button::after{animation-play-state:paused}
+@media(max-width:860px){.heroin{grid-template-columns:minmax(0,1fr)}.stage{order:-1;aspect-ratio:auto;margin-inline:0}.stage::before{content:"";display:block;aspect-ratio:16/10.5}.cars{top:0;bottom:auto;height:auto;aspect-ratio:16/9}.floor{top:0;bottom:auto;height:auto;aspect-ratio:16/10.5;background:radial-gradient(50% 14% at 50% 86%,rgba(34,225,236,.2),transparent 72%)}.floor::before{top:86%}.floor::after{top:80%;height:9%}.feat{position:relative;margin-top:6px}.fl b{font-size:24px}}
 
 /* booking */
 .bookband{position:relative;z-index:5;margin-top:calc(-1*clamp(52px,6vw,84px));padding-inline:max(5vw,16px)}
@@ -119,11 +129,10 @@ select{appearance:none;-webkit-appearance:none;padding-right:34px;cursor:pointer
 .car::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(380px circle at var(--x,50%) var(--y,0%),rgba(34,225,236,.11),transparent 60%);opacity:0;transition:opacity .35s}
 .car:hover{transform:translateY(-6px);border-color:rgba(34,225,236,.45);box-shadow:0 28px 60px -28px #000,0 0 44px -14px var(--glow)}
 .car:hover::before{opacity:1}
-.pic{position:relative;display:grid;place-items:center;height:180px;padding:22px 12px 0;background:radial-gradient(60% 42% at 50% 86%,rgba(34,225,236,.1),transparent 70%),linear-gradient(#101516,#0c1011)}
-.pic svg{width:100%;transition:transform .8s var(--ease)}
-.car:hover .pic svg{transform:translateX(14px)}
-.car .wh,.dpic .wh{transform-box:fill-box;transform-origin:center;transition:transform .8s var(--ease)}
-.car:hover .wh{transform:rotate(360deg)}
+.pic{position:relative;height:196px;padding:40px 18px 24px;background:radial-gradient(56% 20% at 50% 86%,rgba(34,225,236,.17),transparent 72%),linear-gradient(#111617,#0c1011)}
+.pic::before{content:"";position:absolute;left:14%;right:14%;bottom:14px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.9),transparent)}
+.pic img{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%;transition:transform .8s var(--ease)}
+.car:hover .pic img{transform:translateX(calc(10px * var(--d,1))) scale(1.05)}
 .badge{position:absolute;top:14px;left:14px;display:flex;align-items:center;gap:7px;padding:4px 11px;border-radius:999px;border:1px solid var(--line2);background:rgba(10,12,13,.75);font-size:13px;color:var(--mute)}
 .badge::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--teal);box-shadow:0 0 8px var(--teal)}
 .cb{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;padding:18px 20px 20px}
@@ -216,8 +225,11 @@ details[open] p{animation:drop .5s var(--ease)}
 .ctab{position:relative;overflow:hidden}
 .ctain{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:center}
 .ctain .cta{margin-top:28px}
-#neoncar{width:100%}
-.dr{stroke-dasharray:1;animation:draw 9s var(--ease) infinite}
+.ctacar{position:relative;aspect-ratio:16/9;max-width:620px;width:100%;justify-self:center}
+.ctacar img{position:absolute;left:4%;right:4%;bottom:18%;width:92%;height:70%;object-fit:contain;object-position:50% 100%}
+.ctacar.in img{animation:carIn 1.6s var(--ease) backwards}
+.ctacar::before{content:"";position:absolute;left:0;right:0;bottom:4%;height:30%;background:radial-gradient(50% 50% at 50% 50%,rgba(34,225,236,.22),transparent 72%)}
+.ctacar::after{content:"";position:absolute;left:8%;right:8%;bottom:18%;height:1px;background:linear-gradient(90deg,transparent,var(--teal),transparent);box-shadow:0 0 18px 1px var(--glow)}
 @media(max-width:860px){.ctain{grid-template-columns:minmax(0,1fr)}}
 
 /* footer */
@@ -232,6 +244,10 @@ footer li a:hover{color:var(--teal)}
 .news input{flex:1}
 .nmsg{margin-top:10px;min-height:20px;font-size:13px;color:var(--teal)}
 .fbot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:48px;padding-top:24px;border-top:1px solid #151b1d;color:var(--dim);font-size:13px}
+.credits{margin-top:18px;color:var(--dim);font-size:13px}
+.credits summary{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;color:var(--mute)}
+.credits ul{display:grid;gap:6px;margin-top:6px}
+.credits a{color:var(--mute);text-decoration:underline;text-underline-offset:2px}
 @media(max-width:860px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid>div:first-child{grid-column:1/-1}}
 @media(max-width:420px){.news{flex-direction:column}.news input{flex:none}}
 
@@ -241,7 +257,9 @@ dialog::backdrop{background:rgba(3,5,6,.76);-webkit-backdrop-filter:blur(6px);ba
 dialog[open]{animation:dlg .5s var(--ease)}
 .x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:1px solid var(--line2);background:rgba(10,12,13,.75);font-size:24px;line-height:1;cursor:pointer;transition:border-color .2s}
 .x:hover{border-color:var(--teal)}
-.dpic{padding:30px 44px 6px;border-bottom:1px solid var(--line);background:radial-gradient(60% 50% at 50% 86%,rgba(34,225,236,.13),transparent 70%),#0c1011}
+.dpic{position:relative;height:250px;padding:44px 40px 22px;border-bottom:1px solid var(--line);background:radial-gradient(60% 50% at 50% 86%,rgba(34,225,236,.13),transparent 70%),#0c1011}
+.dpic img{position:relative;display:block;width:100%;height:100%;object-fit:contain;object-position:50% 100%}
+.dpic::before{content:"";position:absolute;left:16%;right:16%;bottom:12px;height:22px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.9),transparent)}
 .din{padding:22px 24px 24px}
 .din h3{font-size:32px}
 .when{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:10px;color:var(--mute);font-size:14px}
@@ -267,7 +285,7 @@ legend{margin-bottom:8px;padding:0;font-size:13px;color:var(--mute)}
 .seal path{animation-delay:.45s}
 .code{margin-top:14px;font:600 34px/1 var(--serif);color:var(--teal)}
 .done .btn{margin-top:24px}
-@media(max-width:480px){.who{grid-template-columns:minmax(0,1fr)}.dpic{padding:26px 20px 4px}}
+@media(max-width:480px){.who{grid-template-columns:minmax(0,1fr)}.dpic{height:200px;padding:40px 16px 18px}}
 
 .rise.in{animation:rise .9s var(--ease) backwards}
 
@@ -275,22 +293,18 @@ legend{margin-bottom:8px;padding:0;font-size:13px;color:var(--mute)}
 @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.98)}}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes osc{from{transform:rotate(-110deg)}to{transform:rotate(110deg)}}
-@keyframes drive{from{transform:translateX(-780px)}}
-@keyframes roll{from{transform:rotate(-1380deg)}}
 @keyframes fade{from{opacity:0}}
-@keyframes tagin{from{opacity:0;transform:translate(-14px,-50%)}}
-@keyframes flick{0%,17%,21%,24%,52%,56%,100%{opacity:1}19%,23%{opacity:.25}54%{opacity:.5}}
-@keyframes mote{0%{transform:translate(0,0);opacity:0}30%{opacity:.7}100%{transform:translate(12px,-80px);opacity:0}}
-@keyframes rain{0%{transform:translate(0,-30px);opacity:0}30%{opacity:.6}100%{transform:translate(-9px,70px);opacity:0}}
 @keyframes orbit{to{--a:360deg}}
 @keyframes travel{0%{transform:translateX(0);opacity:0}15%,85%{opacity:1}100%{transform:translateX(480%);opacity:0}}
+@keyframes carIn{from{opacity:0;transform:translateX(calc(-30% * var(--d,1)))}}
+@keyframes carOut{to{opacity:0;transform:translateX(calc(22% * var(--d,1)))}}
+@keyframes prog{from{transform:scaleX(0)}}
 @keyframes grow{from{transform:scaleX(0)}}
 @keyframes ping{0%{box-shadow:0 0 0 0 rgba(34,225,236,.6)}100%{box-shadow:0 0 0 10px rgba(34,225,236,0)}}
 @keyframes drop{from{opacity:0;transform:translateY(-8px)}}
-@keyframes draw{0%{stroke-dashoffset:1;opacity:1}45%,85%{stroke-dashoffset:0;opacity:1}100%{stroke-dashoffset:0;opacity:0}}
 @keyframes dlg{from{opacity:0;transform:translateY(24px) scale(.97)}}
 @keyframes dash{from{stroke-dashoffset:1}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.cars img.off{opacity:0}}
 </style>
 </head>
 <body>
@@ -326,73 +340,14 @@ legend{margin-bottom:8px;padding:0;font-size:13px;color:var(--mute)}
         <li><i data-ic="check" data-s="18"></i>24/7 roadside help</li>
       </ul>
     </div>
-    <div class="scene">
-      <svg id="hs" viewBox="0 0 800 600" role="img" aria-label="A silver grand tourer rolls into a dark workshop at night, lit by a pendant lamp and a teal neon sign glowing through an arched window">
-        <defs>
-          <linearGradient id="hWall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c1011"/><stop offset="1" stop-color="#131a1b"/></linearGradient>
-          <linearGradient id="hFloor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#111617"/><stop offset="1" stop-color="#080a0b"/></linearGradient>
-          <linearGradient id="hGlass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#04191e"/><stop offset="1" stop-color="#020b0d"/></linearGradient>
-          <radialGradient id="hSpill"><stop offset="0" stop-color="#22e1ec" stop-opacity=".2"/><stop offset="1" stop-color="#22e1ec" stop-opacity="0"/></radialGradient>
-          <linearGradient id="hFSpill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#22e1ec" stop-opacity=".16"/><stop offset="1" stop-color="#22e1ec" stop-opacity="0"/></linearGradient>
-          <linearGradient id="hCone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
-          <radialGradient id="hPool"><stop offset="0" stop-color="#fff" stop-opacity=".09"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
-          <linearGradient id="hBeam" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e9feff" stop-opacity=".34"/><stop offset="1" stop-color="#e9feff" stop-opacity="0"/></linearGradient>
-          <linearGradient id="hRefl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0d1112" stop-opacity=".25"/><stop offset=".7" stop-color="#0a0d0e"/></linearGradient>
-          <radialGradient id="hVig" cx=".5" cy=".46" r=".64"><stop offset=".62" stop-color="#0b0e0f" stop-opacity="0"/><stop offset="1" stop-color="#0b0e0f"/></radialGradient>
-          <linearGradient id="hL" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#0b0e0f"/><stop offset="1" stop-color="#0b0e0f" stop-opacity="0"/></linearGradient>
-          <linearGradient id="hR" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#0b0e0f"/><stop offset="1" stop-color="#0b0e0f" stop-opacity="0"/></linearGradient>
-          <linearGradient id="hT" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0b0e0f"/><stop offset="1" stop-color="#0b0e0f" stop-opacity="0"/></linearGradient>
-          <linearGradient id="hB" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#0b0e0f"/><stop offset="1" stop-color="#0b0e0f" stop-opacity="0"/></linearGradient>
-          <clipPath id="hWin"><path d="M548 380V176a92 92 0 0 1 184 0v204z"/></clipPath>
-        </defs>
-        <rect width="800" height="600" fill="#0b0e0f"/>
-        <rect width="800" height="452" fill="url(#hWall)"/>
-        <g id="panels"></g>
-        <ellipse class="nf" cx="640" cy="236" rx="260" ry="230" fill="url(#hSpill)"/>
-        <g id="gears"></g>
-        <g id="clock"></g>
-        <path d="M536 392V176a104 104 0 0 1 208 0v216z" fill="#050707"/>
-        <path d="M548 380V176a92 92 0 0 1 184 0v204z" fill="url(#hGlass)"/>
-        <g clip-path="url(#hWin)">
-          <path d="M548 302h34v-30h40v30h24v-44h50v44h36v78H548z" fill="#03090b"/>
-          <g class="nf">
-            <rect x="584" y="168" width="112" height="66" rx="12" fill="none" stroke="#22e1ec" stroke-width="11" opacity=".1"/>
-            <rect x="584" y="168" width="112" height="66" rx="12" fill="none" stroke="#22e1ec" stroke-width="4" opacity=".32"/>
-            <rect x="584" y="168" width="112" height="66" rx="12" fill="none" stroke="#c9fdff" stroke-width="1.4"/>
-            <text class="neo" x="640" y="215" text-anchor="middle" stroke="#22e1ec" stroke-width="9" opacity=".12">Open</text>
-            <text class="neo" x="640" y="215" text-anchor="middle" stroke="#22e1ec" stroke-width="3.5" opacity=".35">Open</text>
-            <text class="neo" x="640" y="215" text-anchor="middle" stroke="#d2fdff" stroke-width="1.2">Open</text>
-          </g>
-          <g id="rain" stroke="#9ff7fb" stroke-opacity=".4" stroke-width="1"></g>
-          <path d="M572 380L652 84h26L598 380z" fill="#fff" opacity=".03"/>
-        </g>
-        <path d="M640 84V380M548 176H732M548 264H732" stroke="#050707" stroke-width="6" fill="none"/>
-        <rect x="528" y="380" width="224" height="12" rx="2" fill="#141a1c"/>
-        <path d="M528 380.5H752" stroke="#22e1ec" stroke-opacity=".4"/>
-        <rect y="444" width="800" height="8" fill="#0d1112"/>
-        <rect y="452" width="800" height="148" fill="url(#hFloor)"/>
-        <polygon class="nf" points="548,452 732,452 800,600 470,600" fill="url(#hFSpill)"/>
-        <g id="rig">
-          <ellipse cx="422" cy="500" rx="270" ry="13" fill="#000" opacity=".7"/>
-          <use href="#heroCar" transform="matrix(1 0 0 -1 0 1000)" opacity=".2"/>
-          <g id="heroCar" transform="translate(150 284) scale(1.7)"></g>
-        </g>
-        <rect y="500" width="800" height="100" fill="url(#hRefl)"/>
-        <ellipse cx="300" cy="514" rx="260" ry="40" fill="url(#hPool)"/>
-        <polygon points="264,124 336,124 478,526 122,526" fill="url(#hCone)"/>
-        <path d="M300 0V94" stroke="#2a3437" stroke-width="1.5"/>
-        <path d="M260 124Q262 94 300 92Q338 94 340 124Z" fill="#192022" stroke="#2c3639"/>
-        <ellipse cx="300" cy="124" rx="40" ry="5" fill="#f4f8f8"/>
-        <g id="beam"><polygon points="646,417 646,430 800,508 800,356" fill="url(#hBeam)"/><circle cx="647" cy="423" r="15" fill="#e9feff" opacity=".22"/></g>
-        <g id="motes"></g>
-        <g id="lead"><path d="M320 427L304 330H294" fill="none" stroke="#22e1ec" stroke-width="1.3"/><circle cx="320" cy="427" r="9" fill="#22e1ec" opacity=".18"/><circle cx="320" cy="427" r="3.5" fill="#22e1ec"/></g>
-        <rect width="800" height="600" fill="url(#hVig)"/>
-        <rect width="150" height="600" fill="url(#hL)"/>
-        <rect x="740" width="60" height="600" fill="url(#hR)"/>
-        <rect width="800" height="70" fill="url(#hT)"/>
-        <rect y="520" width="800" height="80" fill="url(#hB)"/>
-      </svg>
-      <div class="tag" id="tag"><b>Grand tourer</b><span><em class="tm">Porsche 911 or similar · </em>from $189/day</span></div>
+    <div class="stage" id="stage" aria-roledescription="carousel" aria-label="Featured cars">
+      <svg class="dial" id="dial" viewBox="0 0 600 600" aria-hidden="true"></svg>
+      <div class="floor"></div>
+      <div class="cars" id="heroCars"></div>
+      <div class="feat">
+        <div class="fl" id="featLabel" aria-live="polite"><b>Electric crossover</b><span>Hyundai Ioniq 5 or similar · from $76/day</span></div>
+        <div class="fnav"><button class="arr" id="prev" type="button" aria-label="Previous car">‹</button><div class="dots" id="dots"></div><button class="arr" id="next" type="button" aria-label="Next car">›</button></div>
+      </div>
     </div>
   </div>
 </section>
@@ -412,7 +367,7 @@ legend{margin-bottom:8px;padding:0;font-size:13px;color:var(--mute)}
   <div class="wrap">
     <div class="rise">
       <h2>Choose your car</h2>
-      <p class="lede" id="sum">Nine cars across five types, all with insurance and taxes in the price.</p>
+      <p class="lede" id="sum">Six cars across four types, all with insurance and taxes in the price.</p>
     </div>
     <div class="tools">
       <div class="chips" id="chips" aria-label="Filter by car type"></div>
@@ -507,7 +462,7 @@ legend{margin-bottom:8px;padding:0;font-size:13px;color:var(--mute)}
       <p class="lede">Prices update as you choose, with nothing added at the desk.</p>
       <div class="cta"><a class="btn pri" href="#book">Find a car</a><a class="btn" href="tel:+15550142200">Call +1 555 014 2200</a></div>
     </div>
-    <svg id="neoncar" viewBox="0 0 320 140" aria-hidden="true"></svg>
+    <div class="ctacar rise" id="ctacar"></div>
   </div>
 </section>
 </main>
@@ -529,6 +484,7 @@ legend{margin-bottom:8px;padding:0;font-size:13px;color:var(--mute)}
       <div><h4>Support</h4><ul><li><a href="#faq">FAQ</a></li><li><a href="#faq">Contact</a></li><li><a href="#why">Roadside help</a></li><li><a href="#top">Rental terms</a></li></ul></div>
     </div>
     <div class="fbot"><span>© 2026 Mainspring Car Rental</span><span>Privacy · Terms · Cookies</span></div>
+    <details class="credits"><summary>Photo credits</summary><p>Car photos from Wikimedia Commons, backgrounds removed for this site.</p><ul id="credits"></ul></details>
   </div>
 </footer>
 
@@ -598,36 +554,7 @@ inf:'<path d="M7 9c-2 0-3.5 1.4-3.5 3S5 15 7 15c3.5 0 6.5-6 10-6 2 0 3.5 1.4 3.5
 const ico=(n,s=20)=>`<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 $$('[data-ic]').forEach(e=>e.innerHTML=ico(e.dataset.ic,+e.dataset.s||20));
 
-/* car drawings: side profiles in a 320x140 box, wheels centred on y=108 */
-const SH={
-hatch:{b:'M30 108L28 70Q28 58 38 52L66 40Q80 36 100 36L168 36Q186 38 204 56L256 68Q280 72 288 88L290 104Q290 108 286 108L259 108A23 23 0 0 0 213 108L103 108A23 23 0 0 0 57 108Z',g:'M42 60L68 44Q80 40 98 40L166 40Q180 42 196 58Z',w:[80,236],r:18,R:23,belt:62,door:[122],hl:[278,79],tl:[30,70]},
-sedan:{b:'M22 108L18 94Q18 80 34 74L92 68Q108 52 130 44L194 42Q212 46 234 64L286 72Q300 76 302 92L300 106Q300 108 296 108L266 108A24 24 0 0 0 218 108L102 108A24 24 0 0 0 54 108Z',g:'M100 68Q114 54 132 48L192 46Q206 50 224 66Z',w:[78,242],r:19,R:24,belt:70,door:[160],hl:[290,80],tl:[20,82]},
-gt:{b:'M20 106L18 96Q18 84 32 80L70 72Q100 46 140 42L176 42Q200 44 226 64L286 74Q302 78 304 94L302 106Q302 108 298 108L266 108A24 24 0 0 0 218 108L102 108A24 24 0 0 0 54 108Z',g:'M84 72Q108 52 140 47L174 47Q192 49 212 66Z',w:[78,242],r:19,R:24,belt:74,door:[150],hl:[292,82],tl:[20,88]},
-conv:{b:'M22 106L20 92Q20 82 34 78L118 72L236 70L288 76Q302 80 302 94L300 106Q300 108 296 108L266 108A24 24 0 0 0 218 108L102 108A24 24 0 0 0 54 108Z',g:'M198 71L218 52L224 54L212 71Z',w:[78,242],r:19,R:24,belt:76,door:[150],hl:[292,84],tl:[22,86],x:'<path d="M118 72.5L198 71.5" stroke="#000" stroke-opacity=".5" stroke-width="1.5"/><rect x="128" y="57" width="11" height="16" rx="5" fill="#0e1213"/><rect x="164" y="57" width="11" height="16" rx="5" fill="#0e1213"/>'},
-ev:{b:'M22 108L20 92Q22 78 40 72L86 66Q112 42 150 40L180 40Q206 42 232 64L284 72Q300 76 302 92L300 106Q300 108 296 108L266 108A24 24 0 0 0 218 108L102 108A24 24 0 0 0 54 108Z',g:'M96 66Q118 46 150 44L178 44Q200 46 222 64Z',w:[78,242],r:19,R:24,belt:70,door:[158],hl:[290,80],tl:[22,82]},
-suv:{b:'M24 108L22 70Q22 56 34 50L64 32Q72 28 90 28L184 28Q198 28 210 40L232 62L280 68Q296 70 298 86L298 104Q298 108 294 108L266 108A26 26 0 0 0 214 108L106 108A26 26 0 0 0 54 108Z',g:'M38 58L66 38Q74 34 90 34L182 34Q194 34 204 44L222 62Z',w:[80,240],r:21,R:26,belt:66,door:[112,162],hl:[288,76],tl:[24,66]},
-cross:{b:'M26 108L24 74Q24 60 36 54L70 38Q78 34 96 34L178 34Q194 34 206 46L228 64L278 70Q296 72 298 88L298 104Q298 108 294 108L265 108A25 25 0 0 0 215 108L105 108A25 25 0 0 0 55 108Z',g:'M40 60L72 42Q80 38 96 38L176 38Q190 38 200 48L216 62Z',w:[80,240],r:20,R:25,belt:66,door:[114,162],hl:[288,78],tl:[26,70]}
-};
-const COL={pearl:['#ffffff','#cdd4d7','#6f797d'],silver:['#e1e6e8','#8e979c','#3a4246'],graphite:['#667177','#2c3337','#111517'],black:['#465056','#171b1d','#07090a'],gunmetal:['#7a868c','#3d484d','#182024']};
 const f1=n=>n.toFixed(1);
-function car(t,c,id){
-  const s=SH[t],[l,m,dk]=COL[c],[w0,w1]=s.w,r=s.r,R=s.R,[hx,hy]=s.hl,[tx,ty]=s.tl;
-  const arch=x=>`<path d="M${x-R} 108A${R} ${R} 0 0 1 ${x+R} 108Z" fill="#050607"/>`;
-  const sp=x=>{let o='';for(let i=0;i<5;i++){const a=i*1.2566-1.5708;o+=`<line x1="${x}" y1="108" x2="${f1(x+r*.6*Math.cos(a))}" y2="${f1(108+r*.6*Math.sin(a))}"/>`}return o};
-  const wh=x=>`<g class="wh"><circle cx="${x}" cy="108" r="${r}" fill="#090b0c"/><circle cx="${x}" cy="108" r="${r-2}" fill="none" stroke="#20282b" stroke-width="1.4"/><circle cx="${x}" cy="108" r="${f1(r*.64)}" fill="url(#rm${id})"/><g stroke="#262e31" stroke-width="${f1(r*.14)}" stroke-linecap="round">${sp(x)}</g><circle cx="${x}" cy="108" r="${f1(r*.17)}" fill="#0e1213" stroke="#22e1ec" stroke-width="1"/></g>`;
-  return `<defs><linearGradient id="b${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${l}"/><stop offset=".5" stop-color="${m}"/><stop offset="1" stop-color="${dk}"/></linearGradient><linearGradient id="gl${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#33444b"/><stop offset="1" stop-color="#090d0f"/></linearGradient><linearGradient id="rm${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d1d4"/><stop offset="1" stop-color="#4c565a"/></linearGradient><clipPath id="c${id}"><path d="${s.b}"/></clipPath><clipPath id="k${id}"><path d="${s.g}"/></clipPath></defs>`
-  +`<ellipse cx="${(w0+w1)/2}" cy="${108+r}" rx="${(w1-w0)/2+r+26}" ry="5" fill="#000" opacity=".6"/>`
-  +arch(w0)+arch(w1)
-  +`<path d="${s.b}" fill="url(#b${id})" stroke="rgba(255,255,255,.16)" stroke-width=".8"/>`
-  +`<g clip-path="url(#c${id})"><rect y="${s.belt+22}" width="320" height="40" fill="#000" opacity=".28"/><path d="M0 ${s.belt+3}H320" stroke="#fff" stroke-opacity=".38" stroke-width="1.1"/><path d="M${w0+R+4} 101H${w1-R-4}" stroke="#22e1ec" stroke-opacity=".6" stroke-width="1.2"/></g>`
-  +`<path d="${s.g}" fill="url(#gl${id})"/>`
-  +`<g clip-path="url(#k${id})"><path d="M${s.door[0]+18} 20h12l-34 60h-12z" fill="#22e1ec" opacity=".2"/><rect x="${s.door[0]-2}" y="20" width="4" height="70" fill="${dk}"/></g>`
-  +s.door.map(x=>`<path d="M${x} ${s.belt+1}V104" stroke="#000" stroke-opacity=".35"/>`).join('')
-  +(s.x||'')
-  +`<circle cx="${hx}" cy="${hy}" r="14" fill="#22e1ec" opacity=".12"/><ellipse cx="${hx}" cy="${hy}" rx="8" ry="3" fill="#effeff"/><rect x="${tx-1}" y="${ty-5}" width="5" height="10" rx="2" fill="#4a5357"/>`
-  +wh(w0)+wh(w1);
-}
-const svgCar=(t,c,id)=>`<svg viewBox="0 0 320 140" aria-hidden="true">${car(t,c,id)}</svg>`;
 
 /* gears */
 const P=(x,y,R,a)=>`${f1(x+R*Math.cos(a))} ${f1(y+R*Math.sin(a))}`;
@@ -639,23 +566,6 @@ function gearG(G,T,dir,d,col,extra=''){
   return `<g class="rot" style="animation-duration:${T}s;animation-direction:${dir}${extra}"><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r+d+1)}" fill="none"/><path d="${gearPath(x,y,r,n,ph,d)}" fill="${col[0]}" stroke="${col[1]}" stroke-width="1.2"/><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r*.74)}" fill="${col[2]}" stroke="${col[1]}"/><g stroke="${col[0]}" stroke-width="${f1(r*.13)}" stroke-linecap="round">${sp}</g><circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(r*.2)}" fill="${col[0]}" stroke="${col[1]}"/><circle cx="${f1(x)}" cy="${f1(y)}" r="8" fill="#22e1ec" opacity=".16"/><circle cx="${f1(x)}" cy="${f1(y)}" r="3.2" fill="#22e1ec"/></g>`;
 }
 
-/* hero scene */
-let pn='';for(let x=8;x<800;x+=88)pn+=`<rect x="${x}" y="34" width="76" height="276" rx="3"/><rect x="${x}" y="346" width="76" height="86" rx="3"/>`;
-$('#panels').innerHTML=`<g fill="none" stroke="#162022" stroke-width="1.5">${pn}</g><rect y="320" width="800" height="12" fill="#121819"/><path d="M0 320.5H800" stroke="#1f292c"/>`;
-const HG=mesh(140,160,64,20,.62,12),wallC=['#10161a','#283336','#0b0f10'];
-$('#gears').innerHTML=gearG(HG[0],40,'normal',4,wallC)+gearG(HG[1],24,'reverse',4,wallC);
-let tk='';for(let i=0;i<12;i++){const a=i*Math.PI/6,r1=i%3?31:27;tk+=`<line x1="${f1(440+r1*Math.sin(a))}" y1="${f1(160-r1*Math.cos(a))}" x2="${f1(440+34*Math.sin(a))}" y2="${f1(160-34*Math.cos(a))}" stroke-width="${i%3?1:2}"/>`}
-$('#clock').innerHTML=`<path d="M440 104V116" stroke="#2a3437" stroke-width="3"/><circle cx="440" cy="160" r="44" fill="#0a0d0e" stroke="#2a3437" stroke-width="4"/><circle cx="440" cy="160" r="39" fill="none" stroke="#1a2225"/><g stroke="#cfd6d8">${tk}</g><line id="hh" x1="440" y1="165" x2="440" y2="142" stroke="#f6f8f8" stroke-width="3" stroke-linecap="round"/><line id="mh" x1="440" y1="167" x2="440" y2="131" stroke="#f6f8f8" stroke-width="2" stroke-linecap="round"/><line id="sh" x1="440" y1="170" x2="440" y2="128" stroke="#22e1ec" stroke-width="1.2" stroke-linecap="round"/><circle cx="440" cy="160" r="3" fill="#22e1ec"/><path d="M466 131a39 39 0 0 1 13 27" fill="none" stroke="#22e1ec" stroke-opacity=".4" stroke-width="2" stroke-linecap="round"/>`;
-const tick=()=>{const n=new Date(),s=n.getSeconds(),m=n.getMinutes()+s/60,h=n.getHours()%12+m/60;[['hh',h*30],['mh',m*6],['sh',s*6]].forEach(([id,a])=>document.getElementById(id).setAttribute('transform',`rotate(${a.toFixed(2)} 440 160)`))};
-tick();setInterval(tick,1000);
-let rn='';for(let i=0;i<16;i++){const x=552+Math.random()*176,y=90+Math.random()*280;rn+=`<line x1="${x|0}" y1="${y|0}" x2="${(x-3)|0}" y2="${(y+14)|0}" style="animation-delay:-${(Math.random()*1.4).toFixed(2)}s"/>`}
-$('#rain').innerHTML=rn;
-let mo='';for(let i=0;i<18;i++){const y=170+Math.random()*310,hw=36+(y-124)*.44,x=300+(Math.random()*2-1)*hw*.8;mo+=`<circle class="mote" cx="${x|0}" cy="${y|0}" r="${(.7+Math.random()*1.2).toFixed(1)}" style="animation-delay:-${(Math.random()*9).toFixed(1)}s;animation-duration:${(7+Math.random()*5).toFixed(1)}s"/>`}
-$('#motes').innerHTML=mo;
-$('#heroCar').innerHTML=car('gt','silver','h')+'<path d="M262 70L286 74Q302 78 304 94L302 106" fill="none" stroke="#22e1ec" stroke-width="1.6" stroke-opacity=".85" stroke-linecap="round"/>';
-const hs=$('#hs'),tag=$('#tag'),mq=matchMedia('(max-width:860px)');
-const fit=()=>{const v=mq.matches?[90,56,710,454]:[0,0,800,600];hs.setAttribute('viewBox',v.join(' '));tag.style.right=((v[0]+v[2]-294)/v[2]*100)+'%';tag.style.top=((330-v[1])/v[3]*100)+'%'};
-fit();mq.addEventListener('change',fit);
 
 /* watch movement */
 {
@@ -679,11 +589,10 @@ fit();mq.addEventListener('change',fit);
   </g>`;
 }
 
-/* neon car outline */
-{
-  const S=SH.gt,ol=(w,o,c)=>`<g fill="none" stroke="${c}" stroke-width="${w}" stroke-opacity="${o}" stroke-linecap="round" stroke-linejoin="round"><path class="dr" pathLength="1" d="${S.b}"/><path class="dr" pathLength="1" d="${S.g}"/><circle class="dr" pathLength="1" cx="78" cy="108" r="15"/><circle class="dr" pathLength="1" cx="242" cy="108" r="15"/><path class="dr" pathLength="1" d="M6 130H314"/></g>`;
-  $('#neoncar').innerHTML=ol(7,.1,'#22e1ec')+ol(3,.3,'#22e1ec')+ol(1.1,1,'#d2fdff');
-}
+
+/* photos: real cars from Wikimedia Commons, cut out from their backgrounds */
+const PH={"yaris": {"alt": "White Toyota Yaris hatchback", "w": 886, "h": 489, "dir": "l", "by": "Alexander Migl", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Toyota_Yaris_Hybrid_(XP210)_1X7A0354.jpg"}, "golf": {"alt": "Silver Volkswagen Golf hatchback", "w": 896, "h": 447, "dir": "r", "by": "Alexander Migl", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Volkswagen_Golf_VIII_1X7A0353.jpg"}, "rav4": {"alt": "Silver Toyota RAV4 Hybrid SUV", "w": 769, "h": 440, "dir": "r", "by": "Matti Blume", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Toyota_RAV4_Hybrid,_GIMS_2019,_Le_Grand-Saconnex_(GIMS0518).jpg"}, "ioniq5": {"alt": "Grey Hyundai Ioniq 5 electric crossover", "w": 897, "h": 436, "dir": "r", "by": "Alexander-93", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Hyundai_Ioniq_5_1X7A7085.jpg"}, "sorento": {"alt": "White Kia Sorento SUV", "w": 884, "h": 516, "dir": "l", "by": "Damian B Oh", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Kia_Sorento_MQ4_Snow_White_Pearl_(1)_(cropped).jpg"}, "p911": {"alt": "White Porsche 911 Carrera S coupe", "w": 464, "h": 202, "dir": "r", "by": "Alexander Migl", "lic": "CC BY-SA 4.0", "src": "https://commons.wikimedia.org/wiki/File:Porsche_992_Carrera_S_coupe_IMG_5838.jpg"}};
+const pic=(k,cls='')=>`<img${cls?` class="${cls}"`:''}${PH[k].dir==='l'?' style="--d:-1"':''} src="img/${k}.webp" alt="${PH[k].alt}" width="${PH[k].w}" height="${PH[k].h}" loading="lazy" decoding="async">`;
 
 /* data */
 const H=(o,c)=>[o*60,c*60];
@@ -695,17 +604,14 @@ const LOCS=[
 ];
 const ALL=['city','air','stn','hbr'];
 const CARS=[
-{n:'City hatch',sim:'Toyota Yaris or similar',cls:'Economy',t:'hatch',c:'pearl',day:32,seats:5,tr:'Manual',fuel:'Petrol',bags:1,at:ALL},
-{n:'Compact',sim:'Volkswagen Golf or similar',cls:'Economy',t:'hatch',c:'gunmetal',day:39,seats:5,tr:'Automatic',fuel:'Petrol',bags:2,at:ALL},
-{n:'Electric sedan',sim:'Tesla Model 3 or similar',cls:'Electric',t:'ev',c:'pearl',day:72,seats:5,tr:'Automatic',fuel:'510 km range',bags:2,at:ALL},
-{n:'Family SUV',sim:'Toyota RAV4 Hybrid or similar',cls:'SUV',t:'suv',c:'silver',day:64,seats:5,tr:'Automatic',fuel:'Hybrid',bags:3,at:ALL},
-{n:'Electric crossover',sim:'Hyundai Ioniq 5 or similar',cls:'Electric',t:'cross',c:'graphite',day:76,seats:5,tr:'Automatic',fuel:'450 km range',bags:3,at:['city','air','stn']},
-{n:'Seven-seat SUV',sim:'Kia Sorento or similar',cls:'SUV',t:'suv',c:'black',day:79,seats:7,tr:'Automatic',fuel:'Diesel',bags:3,at:['city','air','hbr']},
-{n:'Executive sedan',sim:'Mercedes-Benz E-Class or similar',cls:'Luxury',t:'sedan',c:'black',day:119,seats:5,tr:'Automatic',fuel:'Hybrid',bags:3,at:['city','air','stn']},
-{n:'Convertible',sim:'BMW 4 Series Convertible or similar',cls:'Sports',t:'conv',c:'silver',day:139,seats:4,tr:'Automatic',fuel:'Petrol',bags:1,at:['city','air','hbr']},
-{n:'Grand tourer',sim:'Porsche 911 Carrera or similar',cls:'Sports',t:'gt',c:'graphite',day:189,seats:4,tr:'Automatic',fuel:'Petrol',bags:1,at:['city','air']}
+{n:'City hatch',p:'yaris',sim:'Toyota Yaris or similar',cls:'Economy',day:32,seats:5,tr:'Manual',fuel:'Petrol',bags:1,at:ALL},
+{n:'Compact',p:'golf',sim:'Volkswagen Golf or similar',cls:'Economy',day:39,seats:5,tr:'Automatic',fuel:'Petrol',bags:2,at:ALL},
+{n:'Family SUV',p:'rav4',sim:'Toyota RAV4 Hybrid or similar',cls:'SUV',day:64,seats:5,tr:'Automatic',fuel:'Hybrid',bags:3,at:ALL},
+{n:'Electric crossover',p:'ioniq5',sim:'Hyundai Ioniq 5 or similar',cls:'Electric',day:76,seats:5,tr:'Automatic',fuel:'450 km range',bags:3,at:['city','air','stn']},
+{n:'Seven-seat SUV',p:'sorento',sim:'Kia Sorento or similar',cls:'SUV',day:79,seats:7,tr:'Automatic',fuel:'Diesel',bags:3,at:['city','air','hbr']},
+{n:'Grand tourer',p:'p911',sim:'Porsche 911 Carrera or similar',cls:'Sports',day:189,seats:4,tr:'Automatic',fuel:'Petrol',bags:1,at:['city','air']}
 ];
-const TYPES=[['all','All cars'],['Economy','Economy'],['SUV','SUV'],['Electric','Electric'],['Luxury','Luxury'],['Sports','Sports']];
+const TYPES=[['all','All cars'],['Economy','Economy'],['SUV','SUV'],['Electric','Electric'],['Sports','Sports']];
 const FAC=d=>d>=28?.65:d>=7?.8:d>=3?.9:1;
 const tot=(c,d)=>Math.round(c.day*d*FAC(d));
 
@@ -732,7 +638,7 @@ const grid=$('#grid'),chips=$('#chips');
 chips.innerHTML=TYPES.map(([v,l])=>`<button class="chip" type="button" data-c="${v}" aria-pressed="false">${l}</button>`).join('');
 function card(c,d,k){
   const f=FAC(d),t=tot(c,d);
-  return `<article class="car" style="--k:${k}"><div class="pic">${svgCar(c.t,c.c,'c'+c.i)}<span class="badge">${c.cls}</span></div><div class="cb"><h3>${c.n}</h3><p class="sim">${c.sim}</p><ul class="spec"><li>${ico('seat',18)}${c.seats} seats</li><li>${ico('gear',18)}${c.tr}</li><li>${ico(c.cls==='Electric'?'bolt':'fuel',18)}${c.fuel}</li><li>${ico('bag',18)}${c.bags} large bag${c.bags>1?'s':''}</li></ul><div class="price"><div><b>${money(c.day)}</b><span>/day</span></div><button class="btn pri sm" type="button" data-r="${c.i}">Reserve</button><small>${money(t)} for ${d} day${d>1?'s':''}${f<1?` · <i>${Math.round((1-f)*100)}% length discount</i>`:''}</small></div></div></article>`;
+  return `<article class="car" style="--k:${k}"><div class="pic">${pic(c.p)}<span class="badge">${c.cls}</span></div><div class="cb"><h3>${c.n}</h3><p class="sim">${c.sim}</p><ul class="spec"><li>${ico('seat',18)}${c.seats} seats</li><li>${ico('gear',18)}${c.tr}</li><li>${ico(c.cls==='Electric'?'bolt':'fuel',18)}${c.fuel}</li><li>${ico('bag',18)}${c.bags} large bag${c.bags>1?'s':''}</li></ul><div class="price"><div><b>${money(c.day)}</b><span>/day</span></div><button class="btn pri sm" type="button" data-r="${c.i}">Reserve</button><small>${money(t)} for ${d} day${d>1?'s':''}${f<1?` · <i>${Math.round((1-f)*100)}% length discount</i>`:''}</small></div></div></article>`;
 }
 function render(){
   const cls=F.cls.value||'all',L=locOf(F.loc.value),d=days();
@@ -765,7 +671,7 @@ function bill(){
 }
 function openRes(i){
   cur=i;const c=CARS[i];
-  $('#dPic').innerHTML=svgCar(c.t,c.c,'d');
+  $('#dPic').innerHTML=pic(c.p);
   $('#dTitle').textContent=c.n;$('#dSim').textContent=c.sim;
   $('#dWhen').innerHTML=`<span>${fd(A())}, ${ft(A())} to ${fd(B())}, ${ft(B())}</span><span>${locOf(F.loc.value).name}</span>`;
   bill();$('#resView').hidden=false;$('#done').hidden=true;
@@ -783,6 +689,32 @@ resForm.addEventListener('submit',e=>{
   $('#doneTxt').textContent=`${c.n} from ${locOf(F.loc.value).name}, ${fd(A())} to ${fd(B())}. Total ${money(sum)}, taxes included.`;
   $('#resView').hidden=true;$('#done').hidden=false;resForm.reset();
 });
+
+/* hero showcase */
+{
+  const FEAT=[3,4,1,0],cars=$('#heroCars'),dots=$('#dots'),lab=$('#featLabel'),stage=$('#stage');
+  const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let at=0,timer=0,hold=false;
+  cars.innerHTML=FEAT.map((i,k)=>pic(CARS[i].p,k?'':'on').replace(' loading="lazy"',k?' loading="lazy"':' fetchpriority="high"')).join('');
+  dots.innerHTML=FEAT.map((i,k)=>`<button type="button" aria-label="Show ${CARS[i].n}" aria-pressed="${!k}"></button>`).join('');
+  const imgs=[...cars.children],bs=[...dots.children];
+  const label=i=>{const c=CARS[i];lab.innerHTML=`<b>${c.n}</b><span>${c.sim} · from ${money(c.day)}/day</span><button type="button" data-r="${i}">Reserve</button>`;lab.classList.remove('swap');void lab.offsetWidth;lab.classList.add('swap')};
+  const go=k=>{k=(k+FEAT.length)%FEAT.length;if(k===at)return;const old=imgs[at];old.classList.remove('on');old.classList.add('off');setTimeout(()=>old.classList.remove('off'),720);imgs[k].classList.add('on');bs.forEach((b,j)=>b.setAttribute('aria-pressed',String(j===k)));at=k;label(FEAT[k]);loop()};
+  const loop=()=>{clearTimeout(timer);if(!still&&!hold)timer=setTimeout(()=>go(at+1),6000)};
+  $('#prev').addEventListener('click',()=>go(at-1));$('#next').addEventListener('click',()=>go(at+1));
+  dots.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(bs.indexOf(b))});
+  stage.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(at-1);if(e.key==='ArrowRight')go(at+1)});
+  const setHold=v=>{hold=v;stage.classList.toggle('hold',v);if(v)clearTimeout(timer);else loop()};
+  stage.addEventListener('pointerenter',()=>setHold(true));stage.addEventListener('pointerleave',()=>setHold(false));
+  stage.addEventListener('focusin',()=>setHold(true));stage.addEventListener('focusout',()=>setHold(false));
+  lab.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)openRes(+b.dataset.r)});
+  label(FEAT[0]);loop();
+  let dl='';for(let i=0;i<60;i++){const a=i*Math.PI/30,big=i%5===0,r1=big?246:258;dl+=`<line x1="${f1(300+r1*Math.sin(a))}" y1="${f1(300-r1*Math.cos(a))}" x2="${f1(300+270*Math.sin(a))}" y2="${f1(300-270*Math.cos(a))}" stroke="${big?'#3a474b':'#232c2f'}" stroke-width="${big?2:1}"/>`}
+  const rn=['XII','I','II','III','IIII','V','VI','VII','VIII','IX','X','XI'].map((t,i)=>{const a=i*Math.PI/6;return `<text x="${f1(300+222*Math.sin(a))}" y="${f1(300-222*Math.cos(a)+9)}" text-anchor="middle">${t}</text>`}).join('');
+  $('#dial').innerHTML=`<circle cx="300" cy="300" r="290" fill="none" stroke="#1a2225" stroke-width="2"/><circle cx="300" cy="300" r="276" fill="none" stroke="#141b1d"/><g class="slow"><circle cx="300" cy="300" r="290" fill="none"/>${dl}</g><g fill="#2b3639" font-family="Cormorant Garamond, Georgia, serif" font-size="28" font-weight="600">${rn}</g><circle cx="300" cy="300" r="190" fill="none" stroke="#151c1e" stroke-dasharray="2 8"/><g class="sweep"><circle cx="300" cy="300" r="283" fill="none"/><circle cx="300" cy="300" r="283" fill="none" stroke="#22e1ec" stroke-width="8" stroke-opacity=".12" stroke-dasharray="120 1660" stroke-linecap="round"/><circle cx="300" cy="300" r="283" fill="none" stroke="#22e1ec" stroke-width="2" stroke-dasharray="120 1660" stroke-linecap="round"/><circle cx="583" cy="300" r="4" fill="#d2fdff"/></g>`;
+}
+$('#ctacar').innerHTML=pic('p911');
+$('#credits').innerHTML=CARS.map(c=>{const x=PH[c.p];return `<li>${c.sim.replace(' or similar','')}: <a href="${x.src}">${x.by}</a>, ${x.lic}</li>`}).join('');
 
 /* rate bars */
 $('#bars').insertAdjacentHTML('beforeend',[['1–2 days',1],['3–6 days',.9],['7–27 days',.8],['28 days or more',.65]].map(([l,f])=>`<div class="bar"><span>${l}</span><div class="track"><div class="fill" style="--w:${f*100}%"></div></div><em>${money2(CARS[1].day*f)}<small>${f<1?`save ${Math.round((1-f)*100)}%`:'standard rate'}</small></em></div>`).join(''));
