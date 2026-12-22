@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>How a GPU works</title>
+<meta name="claude:search" content="Interactive explainer on how a GPU (graphics card) works and what makes one good or bad. Take a card apart, run a 32-lane press that shows SIMT and branching, load a processor with threads to hide memory latency, and test five jobs on four chips to find the bottleneck. Isometric drawings in warm grey with one vermilion accent.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;650&family=Sofia+Sans+Condensed:wght@800&display=swap">
+<style>/*ISO_CSS*/
+/*PAGE_CSS*/</style></head>
+<body class="iso">
+<main>
+<div class="band"><div class="wrap hero" id="card">
+  <div><h1>How a GPU works</h1><p class="lead">A CPU has a few fast, clever workers. A GPU has thousands of simple ones that all do the same step together. Everything it is good and bad at follows from that.</p></div>
+  <figure><div class="stage"></div><label class="apart" for="apart">Take the card apart<input type="range" id="apart" min="0" max="100" value="0"></label><span class="read" hidden></span></figure>
+  <div class="side">
+    <div class="parts" role="group" aria-label="Pick a part of the card"></div>
+    <div class="info" aria-live="polite"></div>
+  </div>
+</div></div>
+
+<section id="press"><div class="wrap">
+  <div class="intro"><h2>One instruction moves 32 hands</h2><div><p>Inside the chip, threads travel in groups of 32 on NVIDIA cards. The group reads one instruction, and all 32 lanes carry it out at once, each on its own number. It works like a press with one beam and 32 punches. That saves a lot of silicon, because one control unit serves 32 lanes.</p>
+  <p>The catch is an <b>if</b>. When lanes disagree, the press has to run both sides, and lanes on the wrong side are held up out of the way.</p></div></div>
+  <figure class="wide"><div class="stage"></div></figure>
+  <div class="panel">
+    <div>
+      <label for="lanes">Lanes that take the “else” side<input type="range" id="lanes" min="0" max="32" value="12"></label>
+      <div class="chips"><button type="button" data-n="0">All agree</button><button type="button" data-n="1">One stray lane</button><button type="button" data-n="16">Half and half</button><button type="button" class="play">Pause</button></div>
+      <p class="key"><span style="--c:var(--hot)">Working this step</span><span style="--c:var(--else)">Lane on the “else” side</span></p>
+    </div>
+    <div><p class="read"></p><div class="meter"></div><p class="result"></p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="intro"><h2>Then copy that press thousands of times</h2><div><p>The headline speed on a spec sheet is just multiplication. This is the RTX 5090, a top gaming card from 2025.</p></div></div>
+  <div class="sum">
+    <div><b>170</b><span>processors (SMs) on the chip</span></div>
+    <div><b>× 128</b><span>lanes in each, so 21,760 in total</span></div>
+    <div><b>× 2 × 2.41</b><span>operations per tick, and billion ticks a second</span></div>
+    <div class="ans"><b>105 trillion</b><span>operations a second, at the very best</span></div>
+  </div>
+</div></section>
+
+<section id="gantry"><div class="wrap">
+  <div class="intro"><h2>It hides slow memory by never waiting</h2><div><p>Fetching a number from the card’s memory takes hundreds of clock ticks. A CPU fights that delay with big caches and by guessing ahead. A GPU accepts it: each processor holds many groups of threads, and when one group has to wait, it switches to another that is ready.</p>
+  <p>Here one head serves up to eight groups. Each works for one beat, then waits five beats while its tube refills with data. Load more groups and watch the idle time disappear.</p></div></div>
+  <figure class="wide"><div class="stage"></div></figure>
+  <div class="panel">
+    <div><label for="groups">Groups of threads loaded<input type="range" id="groups" min="1" max="8" value="3"></label><div class="chips"><button type="button" class="play">Pause</button></div>
+    <p class="small">The beats are simplified. On a real chip the wait is far longer than five beats, a processor holds dozens of groups, and switching costs almost nothing.</p></div>
+    <div><p class="read"></p><div class="meter"></div><p class="result"></p></div>
+  </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <div class="intro"><h2>How that becomes a picture</h2><div><p>A 4K screen has 8.3 million pixels, and at 60 frames a second each frame gets 16.7 milliseconds. Pixels barely depend on each other, which is why this design suits graphics. The steps marked in orange run on the lanes. Dedicated circuits handle the others.</p></div></div>
+  <ol class="flow">
+    <li class="many"><h3>Move the corners</h3><p>Every 3D model is made of triangles. Lanes work out where each corner lands on the screen.</p></li>
+    <li><h3>Find the pixels</h3><p>The rasteriser works out which pixels each triangle covers, and drops the ones hidden behind something nearer.</p></li>
+    <li class="many"><h3>Colour them</h3><p>Lanes run a small program per pixel for light, shadow and material. This is usually most of the work.</p></li>
+    <li><h3>Look up textures</h3><p>Texture units fetch and blend image samples for those programs. Ray tracing units do the same job for light rays.</p></li>
+    <li><h3>Blend and show</h3><p>Finished pixels are combined, written to memory and sent out to the screen.</p></li>
+  </ol>
+</div></section>
+
+<section id="bench"><div class="wrap">
+  <div class="intro"><h2>A GPU is only as good as its slowest part</h2><div><p>Every job is held back by something: the maths, reading memory, the PCIe link, or plain waiting. Pick a chip and a job. The tallest column is the bottleneck, and improving any other part barely helps.</p></div></div>
+  <div class="bench">
+    <figure class="wide"><div class="stage"></div></figure>
+    <div class="controls">
+      <div class="pick"><h3>Chip</h3><div class="chips cards"></div></div>
+      <div class="pick"><h3>Job</h3><div class="chips jobs"></div></div>
+      <div><p class="result" aria-live="polite"></p></div>
+    </div>
+  </div>
+  <p class="read"></p>
+  <h3 style="margin-top:32px">Time for this job on each chip</h3>
+  <ol class="race"></ol>
+  <p class="small" style="margin-top:18px">A simplified model that uses peak published speeds, so real times are longer. The AI jobs show the time for one word piece. Maths and memory overlap, so only the slower of the two counts. My assumptions: 300 ns per dependent read on a GPU and 80 ns on a CPU, 10 µs to start a GPU job, and a desktop CPU with 4.4 trillion operations a second, 90 GB/s and 128 GB of memory.</p>
+</div></section>
+
+<section class="band"><div class="wrap">
+  <h2>What makes one good or bad</h2>
+  <ul class="spec">
+    <li><h3>Memory size</h3><p><b>Good:</b> your whole job fits, with room to spare.</p><p>Too little is the harshest limit. The overflow crosses PCIe, which is 17 to 28 times slower than memory on the two GeForce cards above. Games stutter and AI models crawl.</p></li>
+    <li><h3>Memory bandwidth</h3><p><b>Good:</b> data arrives as fast as the lanes use it.</p><p>It matters most for AI chat and high resolutions. A narrow memory bus on a card with many cores leaves those cores idle.</p></li>
+    <li><h3>Lanes × clock speed</h3><p><b>Good:</b> more of both, within one design family.</p><p>Core counts from different brands or generations don’t compare directly. Check benchmarks for the programs you use.</p></li>
+    <li><h3>Power and cooling</h3><p><b>Good:</b> it holds its rated clock for hours, quietly.</p><p>The RTX 4060 is rated at 115 W and the RTX 5090 at 575 W. A weak cooler makes the same chip slower and louder.</p></li>
+    <li><h3>Special circuits</h3><p><b>Good:</b> it has units for what you do, such as ray tracing, AI matrix maths or video.</p><p>They do one task many times faster than ordinary lanes, and sit unused for anything else.</p></li>
+    <li><h3>Software</h3><p><b>Good:</b> stable drivers, and your tools support it.</p><p>Many AI and 3D tools are built for NVIDIA’s CUDA first. Fast hardware your program can’t use is worth nothing to you.</p></li>
+  </ul>
+</div></section>
+
+<div class="two">
+  <div class="good"><h2>Give it to a GPU</h2><ul>
+    <li><b>The same step on millions of items</b>Pixels, matrix maths, simulations, video.</li>
+    <li><b>Items that don’t need each other’s answers</b>All lanes can start at once.</li>
+    <li><b>Big batches that stay on the card</b>The cost of sending and starting is paid once.</li></ul></div>
+  <div class="bad"><h2>Keep it on the CPU</h2><ul>
+    <li><b>Long chains where each step needs the last</b>One lane works and the rest wait.</li>
+    <li><b>Code full of unpredictable ifs</b>Lanes keep splitting up, as on the press.</li>
+    <li><b>Small, quick jobs</b>Over on the CPU before the GPU has started.</li></ul></div>
+</div>
+</main>
+<footer><div class="wrap">
+  <p class="small">Card specs: <a href="https://www.nvidia.com/en-gb/geforce/graphics-cards/50-series/rtx-5090/">NVIDIA RTX 5090</a>, <a href="https://www.techspot.com/specs/gpu/281792-nvidia-geforce-rtx-4060.html">TechSpot RTX 4060</a>, <a href="https://www.nvidia.com/en-us/data-center/h100.html">NVIDIA H100</a>. On memory delay: <a href="https://old.chipsandcheese.com/2021/04/16/measuring-gpu-memory-latency/">Chips and Cheese</a>. The card drawing is a typical layout, not one exact model.</p>
+  <p class="small">Drawn with the <a href="https://github.com/wheresryan22/anatomy">Anatomy</a> kit (MIT License).</p></div></footer>
+<script type="module">
+/*SCRIPT*/
+</script>
+</body></html>
